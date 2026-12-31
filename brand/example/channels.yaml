@@ -1,0 +1,30 @@
+# Каналы бренда для tools/new_topic.py: по одному на язык. Скопируйте папку под своим именем и ЗАМЕНИТЕ значения.
+# Поиск Telegram смотрит только название и username: после «Example | » — слово для поиска на языке канала.
+brand: example
+topic: ai
+# Аккаунт-владелец: файл сессии ~/.channelworks/<account>.session. У аккаунта лимит публичных ссылок
+# (10 без Premium, 20 с Premium) — новые бренды можно заводить на другом аккаунте.
+account: owner
+bot: your_bot
+avatar: avatar.png
+channels:
+  - lang: uk
+    username: your_channel_ua
+    title: "Example | Новини технологій"
+    about: "Короткі пости про технології з посиланням на першоджерело."
+    chat_title: "Example · обговорення"
+  - lang: ru
+    username: your_channel_ru
+    title: "Example | Новости технологий"
+    about: "Короткие посты о технологиях со ссылкой на первоисточник."
+    chat_title: "Example · обсуждение"
+  - lang: es
+    username: your_channel_es
+    title: "Example | Noticias de tecnología"
+    about: "Notas breves sobre tecnología con enlace a la fuente original."
+    chat_title: "Example · charla"
+  - lang: en
+    username: your_channel_en
+    title: "Example | Tech News"
+    about: "Short tech posts with a link to the original source."
+    chat_title: "Example · chat"

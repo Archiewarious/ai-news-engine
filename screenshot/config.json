@@ -1,0 +1,21 @@
+{
+  "port": 8000,
+  "viewport": [1280, 720],
+  "min_block": [800, 450],
+  "max_block_height": 1400,
+  "timeout_s": 20,
+  "settle_s": 4,
+  "find_s": 4,
+  "user_agent": "",
+  "hide_selectors": [
+    "#onetrust-consent-sdk", "#onetrust-banner-sdk", "#CybotCookiebotDialog", "#usercentrics-root",
+    "#truste-consent-track", ".truste_box_overlay", ".osano-cm-window", ".cc-window", ".cky-consent-container",
+    "#didomi-host", ".qc-cmp2-container", "#sp_message_container", "[id^='sp_message_container']",
+    "[class*='cookie-banner' i]", "[class*='cookiebanner' i]", "[class*='cookie-consent' i]",
+    "[class*='cookieconsent' i]", "[id*='cookie-banner' i]", "[id*='cookie-consent' i]",
+    "[id*='cookieconsent' i]", "[aria-label*='cookie' i][role='dialog']", "[aria-label*='consent' i][role='dialog']",
+    "[class*='consentbanner' i]", "[class*='consent-banner' i]", "[id*='consent-container' i]",
+    "dialog[id*='consent' i]", "dialog[class*='cookie' i]",
+    ".skip-link", "[class*='skip-link' i]", "[class*='skip-to' i]", "[class*='skiplink' i]"
+  ]
+}

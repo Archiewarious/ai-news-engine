@@ -1,0 +1,23 @@
+# Тестовая тема: нарочно не пилот (рецепты), чтобы тесты ловили зашитое в код пилотное.
+slug: demo
+name: Demo
+languages: [uk, en]
+frequency: {max_loud_per_day: 1}
+modules:
+  moderation:
+    autopilot_default: {howto: true}
+channels:
+  - {lang: uk, platform: telegram, external_id: "-1001", username: demo_uk, bot_key: TELEGRAM_BOT_TOKEN}
+  - {lang: uk, platform: threads, external_id: "1001"}
+  - {lang: en, platform: telegram, external_id: "-1002", username: demo_en, bot_key: TELEGRAM_BOT_TOKEN, slots: ["12:00"]}
+post_types:
+  recipe: {fresh_hours: 720, tg_target_chars: 600, deadline_minutes: 240, description: "Рецепт: блюдо, ингредиенты, шаги.", can_be_urgent: true}
+  howto: {fresh_hours: 48, tg_target_chars: 400, deadline_minutes: 60, description: "Как сделать: один приём на кухне."}
+slot_preference:
+  - [recipe, howto]
+entity_weight: {chef: 1.5, other: 0.8}
+sources:
+  - {kind: rss, name: Chef blog, url: https://chef.example.com/feed.xml, trust: official, entity: chef,
+     poll_minutes: 30, fast: true, must_not_miss: true}
+  - {kind: html_list, name: Cooking forum, url: https://forum.example.org/recipes, trust: idea, entity: other,
+     poll_minutes: 60, post_type_hint: howto, config: {item: a.topic}}

@@ -1,0 +1,5 @@
+# Только для tools/new_topic.py на ПК владельца; в образ Docker не входит.
+telethon>=1.40
+PyYAML>=6.0.2
+# Вход по QR (--login --qr).
+qrcode[pil]>=7.4

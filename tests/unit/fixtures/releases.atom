@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xml:lang="en-US">
+  <id>tag:github.com,2008:https://github.com/example/tool/releases</id>
+  <title>Release notes from tool</title>
+  <updated>2026-10-23T23:39:00Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Repository/100200300/v2.1.0</id>
+    <updated>2026-10-23T23:39:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/example/tool/releases/tag/v2.1.0"/>
+    <title>v2.1.0</title>
+    <content type="html">&lt;h2&gt;What&#x27;s changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Added the watch command: follow a log file from the terminal&lt;/li&gt;
+&lt;li&gt;Fixed a crash on empty config&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author><name>release-bot</name></author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/100200300/v2.0.9</id>
+    <updated>2026-10-22T20:10:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/example/tool/releases/tag/v2.0.9"/>
+    <title>v2.0.9</title>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Fixed slow start (&lt;a href=&quot;https://github.com/example/tool/issues/101&quot;&gt;#101&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;Fixed colors on Windows (&lt;a href=&quot;https://github.com/example/tool/issues/102&quot;&gt;#102&lt;/a&gt;)&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author><name>release-bot</name></author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1?s=60&amp;v=4"/>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Repository/100200300/v2.0.8</id>
+    <updated>2026-10-21T18:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/example/tool/releases/tag/v2.0.8"/>
+    <title>v2.0.8</title>
+    <content type="html">&lt;ul&gt;
+&lt;li&gt;Bug fixes and reliability improvements&lt;/li&gt;
+&lt;/ul&gt;</content>
+    <author><name>release-bot</name></author>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/1?s=60&amp;v=4"/>
+  </entry>
+</feed>

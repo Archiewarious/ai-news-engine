@@ -1,0 +1,107 @@
+{
+ "_note": "Утверждения фактчекера по историям: 581 повторяет 692 и 700, остальные — ни с кем. Данные вымышлены.",
+ "496": [
+  {
+   "claim": "One prompt per test, identical for both models.",
+   "status": "confirmed",
+   "quote": "One prompt per test, identical for both models.",
+   "url": "https://github.com/example/compare"
+  },
+  {
+   "claim": "No hints from me: each model writes, runs and checks its own work.",
+   "status": "confirmed",
+   "quote": "No hints from me: each model writes, runs and checks its own work.",
+   "url": "https://github.com/example/compare"
+  }
+ ],
+ "547": [
+  {
+   "claim": "The new editor opens a 200-page document in under two seconds on a five-year-old laptop.",
+   "status": "confirmed",
+   "quote": "The new editor opens a 200-page document in under two seconds on a five-year-old laptop.",
+   "url": "https://example.com/editor"
+  }
+ ],
+ "564": [
+  {
+   "claim": "Tickets for students are free, and the recordings will be published in December.",
+   "status": "confirmed",
+   "quote": "Tickets for students are free, and the recordings will be published in December.",
+   "url": "https://example.com/conf"
+  }
+ ],
+ "581": [
+  {
+   "claim": "Лимит на размер запроса вырос с 32 до 128 МБ",
+   "status": "confirmed",
+   "quote": "We’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "С 28 октября запрос может весить до 128 МБ",
+   "status": "confirmed",
+   "quote": "October 28, 2026\nWe’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "Тот же лимит действует для предпросмотра",
+   "status": "confirmed",
+   "quote": "the Upload API and the Preview API from 32 MB to 128 MB",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "Изменение действует только в собственном API",
+   "status": "confirmed",
+   "quote": "from 32 MB to 128 MB on the first-party Example API.",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "Новый API расхода открыт для проверки",
+   "status": "confirmed",
+   "quote": "October 29, 2026\nWe’ve launched the Usage and Cost API in beta.",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "Он показывает расход по проекту, ключу и пользователю",
+   "status": "confirmed",
+   "quote": "report usage and cost for every organization. You can filter and group results by project, workspace, API key, and the user behind each request.",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "Старый Reports API объявлен устаревшим, но работает",
+   "status": "confirmed",
+   "quote": "The Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.",
+   "url": "https://platform.example.com/release-notes"
+  }
+ ],
+ "692": [
+  {
+   "claim": "We’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.",
+   "status": "confirmed",
+   "quote": "We’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.",
+   "url": "https://platform.example.com/release-notes"
+  }
+ ],
+ "700": [
+  {
+   "claim": "We’ve launched the Usage and Cost API in beta. Its /v1/usage and /v1/cost endpoints report usage and cost for every organization.",
+   "status": "confirmed",
+   "quote": "We’ve launched the Usage and Cost API in beta. Its /v1/usage and /v1/cost endpoints report usage and cost for every organization.",
+   "url": "https://platform.example.com/release-notes"
+  },
+  {
+   "claim": "The Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.",
+   "status": "confirmed",
+   "quote": "The Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.",
+   "url": "https://platform.example.com/release-notes"
+  }
+ ],
+ "704": [
+  {
+   "claim": "The Tags API is available in beta. You can attach up to 50 tags to a project and filter projects by tag.",
+   "status": "confirmed",
+   "quote": "The Tags API is available in beta. You can attach up to 50 tags to a project and filter projects by tag.",
+   "url": "https://platform.example.com/release-notes"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "_note": "Материалы и ответ фактчекера: после дат в материалах стоит U+E09A, в цитатах его нет. Данные вымышлены.",
+ "materials": "<materials>\nИстория #581: Example Platform release notes\nПервоисточник: https://platform.example.com/release-notes\n\n<primary url=\"https://platform.example.com/release-notes\">\nRelease notes\nExample Platform release notes\nSubscribe\nCopy page\n\nUpdates to the Example Platform, including the API, client SDKs, and the console.\n\nThe release notes list changes to the API, the client SDKs, and the console, newest first.\nOctober 29, 2026\nWe’ve launched the Usage and Cost API in beta. Its /v1/usage and /v1/cost endpoints report usage and cost for every organization. You can filter and group results by project, workspace, API key, and the user behind each request.\nThe Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.\nOctober 28, 2026\nWe’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.\nOctober 23, 2026\nThe Tags API is available in beta. You can attach up to 50 tags to a project and filter projects by tag.\nOctober 20, 2026\nPrivate tunnels are available as a research preview. A tunnel connects a tool in your network without opening a port.\nJune 18, 2026\nAll client SDKs now support the new tool version. For supported regions, see the tool’s API support section.\nJune 2, 2026\nWebhooks are generally available. A failed delivery is retried for 24 hours.\n</primary>\n</materials>",
+ "out": {
+  "claims": [
+   {
+    "claim": "Лимит на размер запроса вырос с 32 до 128 МБ",
+    "status": "confirmed",
+    "quote": "We’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "С 28 октября запрос может весить до 128 МБ",
+    "status": "confirmed",
+    "quote": "October 28, 2026\nWe’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "Тот же лимит действует для предпросмотра",
+    "status": "confirmed",
+    "quote": "the Upload API and the Preview API from 32 MB to 128 MB",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "Изменение действует только в собственном API",
+    "status": "confirmed",
+    "quote": "from 32 MB to 128 MB on the first-party Example API.",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "Новый API расхода открыт для проверки",
+    "status": "confirmed",
+    "quote": "October 29, 2026\nWe’ve launched the Usage and Cost API in beta.",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "Он показывает расход по проекту, ключу и пользователю",
+    "status": "confirmed",
+    "quote": "report usage and cost for every organization. You can filter and group results by project, workspace, API key, and the user behind each request.",
+    "url": "https://platform.example.com/release-notes",
+    "link": "",
+    "why": ""
+   },
+   {
+    "claim": "Старый Reports API объявлен устаревшим, но работает",
+    "status": "confirmed",
+    "quote": "The Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.",
+    "url": "https://platform.example.com/release-notes",
+    "link": "https://platform.example.com/release-notes",
+    "why": ""
+   }
+  ],
+  "mismatch": [
+   "en: добавлено «with no shutdown announced» — в источнике этого нет"
+  ]
+ }
+}

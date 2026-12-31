@@ -1,0 +1,154 @@
+# Пример темы: «Новости ИИ» на четырёх языках. Умолчания — topics/_defaults.yaml; здесь — только своё и то, что тема
+# меняет. Каталог темы и slug совпадают. Своя тема — копия этой папки с другим slug.
+slug: ai
+name: Новости ИИ
+languages: [uk, ru, es, en]
+
+# Каналы: тема × язык × площадка. Расписание, тихие часы и лимиты — из _defaults.yaml; отдельному каналу их можно
+# переопределить здесь же (timezone, slots, quiet, max_per_day, max_loud_per_day, max_silent_per_day, min_loud_score —
+# оценка, с которой пост идёт со звуком).
+# ЗАМЕНИТЬ: external_id — @username или chat_id вашего канала, где бот — админ. Пока PUBLISH_MODE=dry_run, всё уходит в
+# TEST_CHAT_ID. Активный канал без external_id паспорт не пропустит; неактивный публикаций не получает.
+# Threads: отправки в коде пока нет, канал держим неактивным.
+channels:
+# signature — подпись канала в конце поста; ставит код, автор её не пишет.
+  - {lang: uk, platform: telegram, external_id: "@your_channel_ua", username: your_channel_ua,
+     bot_key: TELEGRAM_BOT_TOKEN, signature: "@your_channel_ua", active: true}
+  - {lang: ru, platform: telegram, external_id: "@your_channel_ru", username: your_channel_ru,
+     bot_key: TELEGRAM_BOT_TOKEN, signature: "@your_channel_ru", active: true}
+  - {lang: es, platform: telegram, external_id: "@your_channel_es", username: your_channel_es,
+     bot_key: TELEGRAM_BOT_TOKEN, signature: "@your_channel_es", active: true}
+  - {lang: en, platform: telegram, external_id: "@your_channel_en", username: your_channel_en,
+     bot_key: TELEGRAM_BOT_TOKEN, signature: "@your_channel_en", active: true}
+  - {lang: en, platform: threads, external_id: null, username: null, active: false}
+
+# Типы постов: окно свежести (ч), цель длины для автора (tg_target_chars), дедлайн шага ИИ (мин), description — что это
+# за тип (видит автор); can_be_urgent — тип бывает срочным (у остальных urgent снимает код).
+post_types:
+  news:        {fresh_hours: 24,  tg_target_chars: 300, deadline_minutes: 45,
+                description: "Релиз, новая функция, изменение тарифов или лимитов, новая модель.",
+                can_be_urgent: true}
+  # author_post_is_primary: пост человека о своём совете или проекте (форум, блог, где автор пишет о себе) —
+  # первоисточник его слов. Пересказ чужого — нет, его первоисточник ищет репортёр. Интеграция
+  # (author_post_first_person) — пост автора, только если он в заголовке или начале текста говорит о себе; анонс
+  # продукта — ищет репортёр. Блог человека о своих проектах лучше завести как primary — тогда он первоисточник всегда.
+  tip:         {fresh_hours: 336, tg_target_chars: 500, deadline_minutes: 720,
+                description: "Совет, приём, лайфхак инженера.",
+                author_post_is_primary: true}
+  showcase:    {fresh_hours: 72,  tg_target_chars: 300, deadline_minutes: 120,
+                description: "«Смотрите, что сделали»: проект человека с AI. Пишем только то, что сказал автор.",
+                author_post_is_primary: true}
+  integration: {fresh_hours: 72,  tg_target_chars: 400, deadline_minutes: 120,
+                description: "Известный продукт дал модели управлять собой.",
+                author_post_first_person: true}
+
+# Какой тип предпочесть, если на слот претендуют несколько историй; по порядку слотов дня.
+slot_preference:
+  - [news, integration, showcase, tip]      # первый слот дня
+  - [news, tip, showcase, integration]      # второй слот дня
+
+# Множитель оценки отбора по метке источника: у каждого источника entity — один из этих ключей (проверяет паспорт).
+entity_weight: {anthropic: 1.5, openai: 1.0, google: 1.0, other: 1.0}
+
+modules:
+  # Автор пишет все языки из первоисточника по короткой цели и образцам, читатели пересказывают пост, фактчекер сверяет
+  # факты, одна правка автора.
+  edit: {enabled: true, max_written_per_day: 3}
+  # Репортёр: главред задаёт вопрос читателя, репортёр приносит досье автору.
+  report: {enabled: true}
+  # Главред: запуски 03:00, 09:00, 13:00 UTC — за ~3 ч до слотов каналов. Редакционная политика — prompts/chief.md.
+  chief: {enabled: true, max_picks: 3}
+  # true — каждая история приходит карточкой в бот и ждёт вашего «Публиковать». false — автопилот: проверенная история
+  # одобряется сама и уходит по слотам, до публикации её никто из людей не видит.
+  moderation: {enabled: true}
+  # Картинка: официальная, если осмысленная → фирменная карточка на языке канала → скриншот, только если на нём есть что
+  # показать → обложка. Шрифты и цвета — brand/example/.
+  images: {order: [source, card, screenshot, cover],
+           card: {brand: ../../brand/example, name: Example, logo: avatar.png,
+                  font_bold: fonts/Oswald-Bold.ttf, font_medium: fonts/Oswald-Medium.ttf,
+                  font_mono: fonts/IBMPlexMono-Medium.ttf, background: "#10243A", text_color: "#F7F7F2",
+                  accent: "#2EC4B6"},
+           cover: {brand: ../../brand/example, background: "#10243A", text_color: "#F7F7F2", accent: "#2EC4B6",
+                   font: fonts/Oswald-Bold.ttf, logo: avatar.png}}
+
+# Паузы к хостам сверх умолчаний (словарь сливается с _defaults.yaml). У HN API запрос на каждую историю
+# (до limit × число списков за опрос), поэтому 0.3 с вместо общих 2 с.
+http:
+  host_intervals: {hacker-news.firebaseio.com: 0.3}
+
+# Источники. Проверить сборщики: python -m app.collectors.check. Классы CSS-модулей с хешем — по подстроке.
+# trust: official — сама компания; primary — первоисточник с фактами; secondary — пересказ; idea — повод поискать
+# первоисточник, текст оттуда не берётся. fast — повод позвать главреда вне расписания; must_not_miss — пустой или
+# сломанный источник сразу даёт аварийный алерт. active: false — оставлен в паспорте, но не опрашивается.
+# Сайты меняют вёрстку и условия: перед запуском проверьте селекторы и правила сайтов, которые собираете.
+sources:
+  # --- Anthropic ---
+  # По строкам ленты [data-listing-row] и тегам, без классов: классы CSS-модулей меняются с каждой выкладкой сайта.
+  - {kind: html_list, name: Anthropic News, url: https://www.anthropic.com/news,
+     trust: official, entity: anthropic, fast: true, must_not_miss: true, poll_minutes: 15,
+     # Не a[href^="/news/"]: тот берёт и разделы (/news/features) и теряет анонсы, которые лежат вне /news/.
+     config: {item: '[data-listing-row]', title: h3, date: time, text: p}}
+  - {kind: html_list, name: Anthropic Engineering, url: https://www.anthropic.com/engineering,
+     trust: official, entity: anthropic, fast: true, must_not_miss: true, poll_minutes: 30,
+     config: {item: '[data-listing-row]', link: 'h3 a[href]', title: h3, date: time}}
+  - {kind: html_list, name: Anthropic Research, url: https://www.anthropic.com/research,
+     trust: official, entity: anthropic, poll_minutes: 60,
+     # Первая ссылка строки — раздел, поэтому ссылка — из h3.
+     config: {item: '[data-listing-row]', link: 'h3 a[href]', title: h3, date: time, text: 'h3 + p'}}
+  - {kind: page_watch, name: Claude Platform release notes,
+     url: https://platform.claude.com/docs/en/release-notes/overview,
+     trust: official, entity: anthropic, fast: true, must_not_miss: true, poll_minutes: 30, post_type_hint: news,
+     config: {selector: main}}
+  - {kind: page_watch, name: Claude apps release notes,
+     url: https://support.claude.com/en/articles/12138966-release-notes,
+     trust: official, entity: anthropic, fast: true, must_not_miss: true, poll_minutes: 30, post_type_hint: news,
+     config: {selector: article}}
+  - {kind: page_watch, name: Claude pricing, url: https://claude.com/pricing,
+     trust: official, entity: anthropic, fast: true, must_not_miss: true, poll_minutes: 60, post_type_hint: news,
+     # Баннер «Latest news» меняется с новостями, а не с ценами.
+     config: {selector: main, exclude: ['[class*="NewsToast-module"]']}}
+  - {kind: rss, name: Claude Code releases, url: https://github.com/anthropics/claude-code/releases.atom,
+     trust: official, entity: anthropic, must_not_miss: true, poll_minutes: 30}
+
+  # --- OpenAI ---
+  - {kind: rss, name: OpenAI News, url: https://openai.com/news/rss.xml,
+     trust: official, entity: openai, poll_minutes: 30}
+  - {kind: page_watch, name: OpenAI API changelog, url: https://developers.openai.com/api/docs/changelog,
+     trust: official, entity: openai, poll_minutes: 60, post_type_hint: news,
+     config: {selector: main}}
+
+  # --- Google ---
+  - {kind: rss, name: Google AI Blog, url: https://blog.google/innovation-and-ai/technology/ai/rss/,
+     trust: official, entity: google, poll_minutes: 30}
+  - {kind: rss, name: Google DeepMind Blog, url: https://deepmind.google/blog/rss.xml,
+     trust: official, entity: google, poll_minutes: 30}
+  - {kind: page_watch, name: Gemini API changelog, url: https://aistudio.google.com/docs/changelog,
+     trust: official, entity: google, poll_minutes: 60, post_type_hint: news,
+     config: {selector: noscript pre}}
+
+  # --- Другие лаборатории ---
+  - {kind: rss, name: Meta Newsroom (AI), url: https://about.fb.com/news/tag/ai/feed/,
+     trust: official, entity: other, poll_minutes: 60}
+  - {kind: rss, name: Mistral News, url: https://mistral.ai/news/rss,
+     trust: official, entity: other, poll_minutes: 60}
+  - {kind: page_watch, name: DeepSeek API change log, url: https://api-docs.deepseek.com/updates/,
+     trust: official, entity: other, poll_minutes: 60, post_type_hint: news,
+     config: {selector: article}}
+  - {kind: rss, name: Model Context Protocol releases,
+     url: https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom,
+     trust: primary, entity: other, poll_minutes: 240}
+
+  # --- Блоги, secondary ---
+  - {kind: rss, name: Simon Willison, url: https://simonwillison.net/atom/everything/,
+     trust: secondary, entity: other, poll_minutes: 30}
+
+  # --- Сообщество, idea: только подсказки, текст оттуда не берётся ---
+  - {kind: hn, name: Hacker News, url: https://hacker-news.firebaseio.com/v0/,
+     trust: idea, entity: other, poll_minutes: 30,
+     config: {lists: [topstories, showstories], limit: 60, min_score: 50,
+              discussion_url: "https://news.ycombinator.com/item?id={id}",
+              keywords: [Claude, Anthropic, OpenAI, ChatGPT, GPT, Gemini, DeepMind, LLM, LLMs, Codex, MCP,
+                         agent, agents, AI]}}
+  # Публичный канал Telegram: лента t.me/s/<канал>. Пример, выключен.
+  - {kind: tg_web, name: "@telegram", url: https://t.me/s/telegram,
+     trust: idea, entity: other, poll_minutes: 60, active: false}

@@ -1,0 +1,21 @@
+Release notes
+Example Platform release notes
+Subscribe
+Copy page
+
+Updates to the Example Platform, including the API, client SDKs, and the console.
+
+The release notes list changes to the API, the client SDKs, and the console, newest first.
+October 29, 2026
+We’ve launched the Usage and Cost API in beta. Its /v1/usage and /v1/cost endpoints report usage and cost for every organization. You can filter and group results by project, workspace, API key, and the user behind each request.
+The Reports API is now a legacy API, and so are its usage_report and cost_report endpoints. All of them remain supported.
+October 28, 2026
+We’ve raised the maximum request size for the Upload API and the Preview API from 32 MB to 128 MB on the first-party Example API.
+October 23, 2026
+The Tags API is available in beta. You can attach up to 50 tags to a project and filter projects by tag.
+October 20, 2026
+Private tunnels are available as a research preview. A tunnel connects a tool in your network without opening a port.
+June 18, 2026
+All client SDKs now support the new tool version. For supported regions, see the tool’s API support section.
+June 2, 2026
+Webhooks are generally available. A failed delivery is retried for 24 hours.

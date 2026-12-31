@@ -1,0 +1,21 @@
+# Секреты. settings.env (несекретные настройки) отслеживается: под .env.* он не попадает.
+.env
+.env.*
+!.env.example
+deploy/backup.env
+
+# Сессия Telegram-аккаунта (tools/new_topic.py) = полный доступ к аккаунту. Живёт в ~/.channelworks/;
+# правило — на случай, если её положат в репозиторий.
+*.session
+*.session-journal
+
+# Данные и артефакты сервера
+data/
+backups/
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,140 @@
+{
+ "_note": "Сырьё лент: посты людей о своём и пересказы чужого. Данные вымышлены.",
+ "rows": [
+  {
+   "story_id": 421,
+   "post_type": "news",
+   "source": "Weekly Letter",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://letter.example.org/p/1",
+   "title": "How Example Cloud ships its product: separating the brain from the hands"
+  },
+  {
+   "story_id": 428,
+   "post_type": null,
+   "source": "Dev Blog",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://blog.example.org/badge",
+   "title": "An arcade game on my conference badge"
+  },
+  {
+   "story_id": 482,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a482/",
+   "title": "PSA: stop tweaking prompts, build yourself a remote control"
+  },
+  {
+   "story_id": 496,
+   "post_type": "showcase",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a496/",
+   "title": "I gave two models the same 4 tasks. One cost $21, the other $54"
+  },
+  {
+   "story_id": 501,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a501/",
+   "title": "It took 3 failed attempts per scene, here’s what fixed them"
+  },
+  {
+   "story_id": 503,
+   "post_type": null,
+   "source": "Weekly Letter",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://letter.example.org/p/2",
+   "title": "[News] Example Cloud ends coding interviews: \"Hunger beats tenure\""
+  },
+  {
+   "story_id": 505,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a505/",
+   "title": "Four ways to control how long the tool thinks, and when I use each one"
+  },
+  {
+   "story_id": 513,
+   "post_type": null,
+   "source": "Dev Blog",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://blog.example.org/quote-1",
+   "title": "Quoting a conference speaker"
+  },
+  {
+   "story_id": 546,
+   "post_type": null,
+   "source": "Dev Blog",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://blog.example.org/report",
+   "title": "Yearly developer report 2026"
+  },
+  {
+   "story_id": 571,
+   "post_type": "integration",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a571/",
+   "title": "I gave the assistant 600 tools to drive a circuit board editor"
+  },
+  {
+   "story_id": 657,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a657/",
+   "title": "I worked in one giant session all day. Here's what I changed."
+  },
+  {
+   "story_id": 674,
+   "post_type": null,
+   "source": "Weekly Letter",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://letter.example.org/p/3",
+   "title": "Issue 192: Example Cloud is going public"
+  },
+  {
+   "story_id": 730,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a730/",
+   "title": "Maximum effort is usually a bad deal: the cheapest level that still works"
+  },
+  {
+   "story_id": 742,
+   "post_type": "tip",
+   "source": "r/example",
+   "kind": "rss",
+   "trust": "idea",
+   "url": "https://www.reddit.com/r/example/comments/a742/",
+   "title": "Two instances coordinating without being asked"
+  },
+  {
+   "story_id": 848,
+   "post_type": null,
+   "source": "Dev Blog",
+   "kind": "rss",
+   "trust": "secondary",
+   "url": "https://blog.example.org/wrong",
+   "title": "Was I wrong about open models?"
+  }
+ ]
+}

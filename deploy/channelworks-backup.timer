@@ -1,0 +1,11 @@
+# Раз в сутки около 04:15 UTC.
+[Unit]
+Description=ChannelWorks: daily database backup
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,117 @@
+# Логи контейнеров: без лимита json-file растёт бесконечно.
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "20m", max-file: "5"}
+
+# Строка подключения собирается здесь из POSTGRES_PASSWORD, чтобы пароль жил в одном месте.
+# compose берёт его для подстановки ${...} из .env в каталоге проекта; environment перекрывает env_file,
+# поэтому DATABASE_URL ни в одном из файлов не нужен.
+x-db-env: &db-env
+  DATABASE_URL: postgresql://channelworks:${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}@postgres:5432/channelworks
+
+# Контейнеры приложения: не root (Dockerfile), корень только на чтение, без привилегий, с потолком процессов.
+x-app: &app
+  build: .
+  # settings.env — несекретные настройки (в git), .env — секреты (не в git, chmod 600).
+  # При совпадении имени побеждает файл, указанный позже, — то есть .env.
+  env_file: [settings.env, .env]
+  environment: *db-env
+  init: true
+  read_only: true
+  tmpfs: ["/tmp"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  pids_limit: 256
+  logging: *logging
+  # Файловые логи (app/logs.py). Каталог на хосте должен быть доступен на запись uid 10001 — см. .env.example.
+  volumes:
+    - ./logs:/srv/logs
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: channelworks
+      POSTGRES_USER: channelworks
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: проверяем TCP, а не unix-сокет — во время initdb временный сервер слушает только сокет.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U channelworks -d channelworks"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    mem_limit: 1g
+    logging: *logging
+    # Наружу порт не публикуем — только внутренняя сеть compose.
+
+  # Применяет migrations/*.sql и выходит. deploy/update.sh запускает его до `up -d`; worker и bot
+  # будут ждать его через depends_on с service_completed_successfully.
+  # Секреты и настройки не нужны: env_file пуст, DATABASE_URL — из якоря.
+  migrate:
+    <<: *app
+    build: {context: ., target: prod}
+    env_file: []
+    command: ["python", "-m", "app.migrate"]
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # Периодические задачи: синхронизация паспортов, опрос источников, сердцебиение (app/worker.py).
+  worker:
+    <<: *app
+    build: {context: ., target: prod}
+    command: ["python", "-m", "app.worker"]
+    restart: unless-stopped
+    mem_limit: 768m
+    # Картинки постов (скриншоты и обложки): data/images/<story_id>.png. Каталог на хосте — на запись uid 10001.
+    volumes:
+      - ./logs:/srv/logs
+      - ./data/images:/srv/data/images
+    # Здоров, если сердцебиение (settings.worker_heartbeat, пишется раз в 30 с) моложе 5 минут.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import asyncio, os, sys, asyncpg\nasync def f():\n    c = await asyncpg.connect(os.environ['DATABASE_URL'])\n    ok = await c.fetchval(\"SELECT updated_at > now() - interval '5 minutes' FROM settings WHERE key = 'worker_heartbeat'\")\n    await c.close()\n    return ok\nsys.exit(0 if asyncio.run(f()) else 1)"]
+      interval: 60s
+      timeout: 20s
+      start_period: 2m
+      retries: 3
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+
+  # Бот-модератор (app/bot/main.py): long polling, карточки историй, команды админов. Один экземпляр на токен —
+  # у токена один потребитель getUpdates (worker шлёт алерты через sendMessage, это не мешает).
+  bot:
+    <<: *app
+    build: {context: ., target: prod}
+    command: ["python", "-m", "app.bot.main"]
+    restart: unless-stopped
+    mem_limit: 384m
+    # Картинка поста — первой в карточке модерации (только чтение).
+    volumes:
+      - ./logs:/srv/logs
+      - ./data/images:/srv/data/images:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+
+  # Скриншоты первоисточника (screenshot/server.py): POST /shot {url, text?} → PNG. Порт наружу не публикуем —
+  # к нему ходит только worker по сети compose (http://screenshot:8000).
+  screenshot:
+    build: ./screenshot
+    init: true
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    pids_limit: 256
+    mem_limit: 768m
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3

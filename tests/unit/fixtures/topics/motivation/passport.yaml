@@ -1,0 +1,22 @@
+# Вторая тестовая тема: другая по природе (мотивация, истории без «фактов первоисточника»), чтобы проверить,
+# что тема настраивает модули паспортом, без правок кода.
+slug: motivation
+name: Мотивация
+languages: [uk, ru]
+channels:
+  - {lang: uk, platform: telegram, external_id: "-1003", username: motiv_uk, bot_key: TELEGRAM_BOT_TOKEN}
+  - {lang: ru, platform: telegram, external_id: "-1004", username: motiv_ru, bot_key: TELEGRAM_BOT_TOKEN}
+post_types:
+  story: {fresh_hours: 2160, tg_target_chars: 800, deadline_minutes: 1440}
+sources:
+  - {kind: rss, name: Stories blog, url: https://stories.example.com/feed, trust: secondary, poll_minutes: 120}
+  - {kind: rss, name: Athletes interviews, url: https://interviews.example.org/rss, trust: primary, poll_minutes: 180}
+  - {kind: tg_web, name: "@motiv_ideas", url: https://t.me/s/motiv_ideas, trust: idea, poll_minutes: 120}
+modules:
+  collectors: {kinds: [rss, tg_web]}
+  cluster: {enabled: false}
+  edit: {factcheck: relaxed}
+  images: {enabled: false}
+  moderation: {autopilot_default: {story: false}}
+  publish_threads: {enabled: false}
+  metrics: {enabled: false}

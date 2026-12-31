@@ -1,0 +1,75 @@
+# Значения по умолчанию для всех тем. Читает app/passport.py.
+# Порядок: этот файл → passport.yaml темы → запись канала в паспорте. Словари сливаются по ключам,
+# списки и значения заменяются целиком. Время — строкой в кавычках: без них YAML читает 09:00 как число.
+
+# Расписание по языкам: часовой пояс IANA, слоты со звуком и тихие часы [с, до) по местному времени.
+schedule:
+  uk: {timezone: Europe/Kyiv,      slots: ["09:00", "19:00"], quiet: ["23:00", "08:00"]}
+  ru: {timezone: Europe/Moscow,    slots: ["09:00", "19:00"], quiet: ["23:00", "08:00"]}
+  es: {timezone: Europe/Madrid,    slots: ["17:00", "21:00"], quiet: ["00:00", "09:00"]}
+  en: {timezone: America/New_York, slots: ["08:00", "17:00"], quiet: ["23:00", "07:00"]}
+
+# Лимиты на канал в местные сутки: всего, со звуком, тихих. Срочное лимитом не блокируется.
+# min_loud_score — со звуком выходит только история с оценкой не ниже этой (оценку ставит код по решению главреда),
+# остальные — только тихо. Срочное — так же: звук решает главред.
+frequency: {max_per_day: 5, max_loud_per_day: 2, max_silent_per_day: 2, min_loud_score: 8}
+
+# Здоровье источников: после скольких «пустых опросов» подряд (ответ 200, сборщик не нашёл ни одного
+# элемента — found == 0) уходит алерт; у источников must_not_miss — свой порог, их поломку видно сразу.
+health: {empty_polls_alert: 3, empty_polls_alert_must_not_miss: 1}
+
+# Пауза между запросами к одному хосту, секунды; хосты без записи — 2 с. www. и регистр не важны.
+# accept_language — язык страниц в запросах сборщиков (Accept-Language): без него сайты отдают язык по IP сервера
+# (Gemini release notes — по-немецки). Тема переопределяет его здесь, отдельный источник — в config.accept_language.
+http:
+  host_intervals: {reddit.com: 60, t.me: 10}
+  accept_language: en
+
+# Модели по шагам конвейера: модель (должна быть в PRICES app/llm/costs.py) и effort. Тема может переопределить шаг
+# в паспорте (словарь сливается по ключам). select — фильтр сырья («по теме или шум»), chief — главред (сравнивает
+# кандидатов, склеивает события, выбирает истории).
+models:
+  select:         {model: claude-haiku-5-5, effort: low}
+  chief:          {model: claude-sonnet-5-5, effort: medium}
+  edit:           {model: claude-opus-5-6,  effort: high}     # автор: все языки одним запросом
+  factcheck:      {model: claude-opus-5-6,  effort: medium}   # фактчекер: все языки разом
+  read:           {model: claude-sonnet-5-5, effort: low}     # читатели: пересказ поста, не видя источника
+  # репортёр: web_search и web_fetch; effort high — на medium он почти не ищет
+  report:         {model: claude-sonnet-5-5, effort: high}
+
+# Модули конвейера: у каждого enabled и свои настройки; тема включает, выключает и настраивает их
+# в паспорте (словарь сливается по ключам). Неизвестный модуль или ключ — ошибка паспорта.
+modules:
+  collectors: {enabled: true, kinds: [rss, html_list, page_watch, hn, tg_web]}   # сбор; kind источников — из kinds
+  cluster: {enabled: true, window_hours: 72, dedup_days: 7}       # склейка (ч) и окно смысловых дублей (дни)
+  select: {enabled: true}                                         # фильтр сырья: по теме или шум
+  # Главред: видит всех кандидатов за window_hours и то, что уже выбрано и вышло, склеивает упоминания
+  # одного события, выбирает до max_picks историй за запуск, решает звук или тихо. Запуски — в times (UTC, «ЧЧ:ММ»
+  # в кавычках), по умолчанию за ~3 ч до слотов каналов (раунд Batch — до часа, потом редактор, критик и переписывание); срочное (тип с can_be_urgent из быстрого источника) — сразу,
+  # обычным запросом. Выключен: включает тема (нужен её prompts/chief.md). При AI_PAUSED=1 не запускается, как
+  # и любой шаг ИИ.
+  chief: {enabled: false, times: ["03:00", "09:00", "13:00"], window_hours: 24, max_picks: 3}
+  # Автор пишет все языки из первоисточника, читатели и
+  # фактчекер проверяют, одна правка. factcheck — политика первоисточника: strict — факты только из official/primary
+  # со ссылкой; relaxed — можно и secondary, ссылка обязательна; off — первоисточником может быть любое сырьё (тема
+  # без фактов: цитаты, истории). max_written_per_day — несрочных историй в сутки (UTC).
+  edit: {enabled: false, factcheck: strict, max_written_per_day: 8}
+  # Репортёр: если главред задал выбранной истории вопрос
+  # читателя (`research`), перед редактором репортёр ищет ответ в интернете и приносит досье — 0–4 пункта с цитатой и
+  # адресом; код сверяет каждую цитату со страницей, непроверенное выбрасывает. Не нашёл — пост по первоисточнику.
+  report: {enabled: false}
+  # Задания (фильтр, главред, репортёр, редактор, критик, переписывание) — через Batch: вдвое дешевле, но
+  # раунд до часа. Выключен — все обычными запросами.
+  batch: {enabled: true}
+  # source — официальная картинка official/primary, если прошла проверку (app/imagecheck.py); card — фирменная
+  # карточка на языке канала, тексты пишет редактор (нужен card: {brand, name, font_bold, font_medium, font_mono,
+  # background, text_color, accent, logo?}); screenshot — снимок подтверждённого первоисточника, только если на нём
+  # есть что показать (сервис screenshot), в рамке карточки; cover — фирменная обложка кодом (нужен cover: {brand,
+  # background, text_color, accent, font, logo?}); none — без картинки.
+  images: {enabled: true, order: [source, none], cover: null, card: null}
+  # Начальный автопилот новых каналов по типам постов (пусто — всё через владельца), напоминания о срочном.
+  moderation: {enabled: true, autopilot_default: {}, urgent_remind_minutes: 15, urgent_escalate_minutes: 30}
+  schedule: {enabled: true}
+  publish_telegram: {enabled: true}
+  publish_threads: {enabled: true}
+  metrics: {enabled: true}
