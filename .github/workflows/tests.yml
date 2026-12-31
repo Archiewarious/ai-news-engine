@@ -62,5 +62,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
       - run: cp .env.example .env
+      - run: mkdir -p data/postgres data/images backups logs && sudo chown 10001:"$(id -gn)" logs data/images && sudo chmod 2775 logs data/images
       - run: docker compose build
       - run: docker compose run --rm migrate
