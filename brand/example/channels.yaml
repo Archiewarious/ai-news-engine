@@ -2,7 +2,7 @@
 # Поиск Telegram смотрит только название и username: после «Example | » — слово для поиска на языке канала.
 brand: example
 topic: ai
-# Аккаунт-владелец: файл сессии ~/.channelworks/<account>.session. У аккаунта лимит публичных ссылок
+# Аккаунт-владелец: файл сессии ~/.ai-news-engine/<account>.session. У аккаунта лимит публичных ссылок
 # (10 без Premium, 20 с Premium) — новые бренды можно заводить на другом аккаунте.
 account: owner
 bot: your_bot

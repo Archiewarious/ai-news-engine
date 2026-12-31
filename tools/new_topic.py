@@ -1,4 +1,4 @@
-"""Заводит тему ChannelWorks в Telegram: на каждый язык публичный канал и чат обсуждения к нему.
+"""Заводит тему AI News Engine в Telegram: на каждый язык публичный канал и чат обсуждения к нему.
 
     python tools/new_topic.py ai                          # проверка: план, ничего не меняет (по умолчанию)
     python tools/new_topic.py ai --apply                  # сделать: создать недостающее, дооформить остальное
@@ -10,7 +10,7 @@
 Каналы и группы бот создавать не умеет, поэтому работа идёт от аккаунта владельца (Telethon). Запускать
 только вручную на ПК владельца; это не часть worker и bot. Зависимости: pip install -r tools/requirements.txt.
 
-Секреты — вне репозитория, в ~/.channelworks/ (или в каталоге из CHANNELWORKS_HOME):
+Секреты — вне репозитория, в ~/.ai-news-engine/ (или в каталоге из AI_NEWS_ENGINE_HOME):
   client.env           — TG_API_ID и TG_API_HASH с my.telegram.org (или те же переменные окружения),
                          по желанию TG_PHONE — номер для --login;
   <account>.session    — сессия аккаунта = полный доступ к его Telegram. Не копировать на сервер и в git.
@@ -159,7 +159,7 @@ def say(text: str = "") -> None:
 # --- Секреты аккаунта ------------------------------------------------------------------------------------
 
 def secrets_home() -> Path:
-    return Path(os.environ.get("CHANNELWORKS_HOME") or Path.home() / ".channelworks")
+    return Path(os.environ.get("AI_NEWS_ENGINE_HOME") or Path.home() / ".ai-news-engine")
 
 
 def read_env_file(path: Path) -> dict:
@@ -736,7 +736,7 @@ def probe_bot_api(brand: Brand, args) -> int:
 
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    p = argparse.ArgumentParser(description="Завести тему ChannelWorks в Telegram: каналы и чаты обсуждения.")
+    p = argparse.ArgumentParser(description="Завести тему AI News Engine в Telegram: каналы и чаты обсуждения.")
     p.add_argument("topic", nargs="?", help="slug темы или папка бренда в brand/")
     p.add_argument("--apply", action="store_true", help="сделать изменения (без него — только проверка)")
     p.add_argument("--only", choices=["channels", "discussion"], help="только каналы или только чаты обсуждения")

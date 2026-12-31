@@ -4,7 +4,7 @@
 !.env.example
 deploy/backup.env
 
-# Сессия Telegram-аккаунта (tools/new_topic.py) = полный доступ к аккаунту. Живёт в ~/.channelworks/;
+# Сессия Telegram-аккаунта (tools/new_topic.py) = полный доступ к аккаунту. Живёт в ~/.ai-news-engine/;
 # правило — на случай, если её положат в репозиторий.
 *.session
 *.session-journal

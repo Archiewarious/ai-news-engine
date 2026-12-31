@@ -1,13 +1,13 @@
 #!/bin/bash
 # Сторож для работы без присмотра. Раз в 10 минут из cron пользователя
-# (строка в шапке ниже) перезапускает сервис ChannelWorks, который завис, а не упал (упавший поднимает сам Docker:
+# (строка в шапке ниже) перезапускает сервис AI News Engine, который завис, а не упал (упавший поднимает сам Docker:
 # restart: unless-stopped):
 #   - контейнер в состоянии unhealthy (healthcheck worker и screenshot);
 #   - worker жив, но не пишет сердцебиение (settings.worker_heartbeat) дольше STALE_MIN минут;
 #   - контейнер сервиса не запущен (exited) — `up -d` только этого сервиса.
 # Не чаще одного перезапуска сервиса в COOLDOWN_MIN минут, чтобы не крутить вечный цикл; всё — в logs/autoheal.log.
-# Других проектов на сервере не касается: только `docker compose` в папке ChannelWorks.
-#   crontab:  */10 * * * * /path/to/channelworks/deploy/autoheal.sh >/dev/null 2>&1
+# Других проектов на сервере не касается: только `docker compose` в папке AI News Engine.
+#   crontab:  */10 * * * * /path/to/ai-news-engine/deploy/autoheal.sh >/dev/null 2>&1
 #   проверка: DRY_RUN=1 deploy/autoheal.sh   (пишет, что сделал бы, ничего не перезапускает)
 set -uo pipefail
 
@@ -65,7 +65,7 @@ for svc in $SERVICES; do
 done
 
 # Сердцебиение worker: зависший цикл при живом контейнере healthcheck может не заметить.
-age=$(docker compose exec -T postgres psql -U channelworks -d channelworks -tAc \
+age=$(docker compose exec -T postgres psql -U ai_news_engine -d ai_news_engine -tAc \
     "SELECT extract(epoch FROM now() - (value #>> '{}')::timestamptz)::int FROM settings WHERE key = 'worker_heartbeat'" \
     2>/dev/null | tr -d '[:space:]')
 if [ -n "$age" ] && [ "$age" -gt $((STALE_MIN * 60)) ] 2>/dev/null; then

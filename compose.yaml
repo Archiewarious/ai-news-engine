@@ -7,7 +7,7 @@ x-logging: &logging
 # compose берёт его для подстановки ${...} из .env в каталоге проекта; environment перекрывает env_file,
 # поэтому DATABASE_URL ни в одном из файлов не нужен.
 x-db-env: &db-env
-  DATABASE_URL: postgresql://channelworks:${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}@postgres:5432/channelworks
+  DATABASE_URL: postgresql://ai_news_engine:${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}@postgres:5432/ai_news_engine
 
 # Контейнеры приложения: не root (Dockerfile), корень только на чтение, без привилегий, с потолком процессов.
 x-app: &app
@@ -31,14 +31,14 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: channelworks
-      POSTGRES_USER: channelworks
+      POSTGRES_DB: ai_news_engine
+      POSTGRES_USER: ai_news_engine
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     healthcheck:
       # -h 127.0.0.1: проверяем TCP, а не unix-сокет — во время initdb временный сервер слушает только сокет.
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U channelworks -d channelworks"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ai_news_engine -d ai_news_engine"]
       interval: 10s
       timeout: 5s
       retries: 5

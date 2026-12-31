@@ -1,4 +1,4 @@
-"""Тесты с базой: TEST_DATABASE_URL (в compose — channelworks_test).
+"""Тесты с базой: TEST_DATABASE_URL (в compose — ai_news_engine_test).
 
 Раз за сессию: база создаётся, если её нет, схема public пересоздаётся, применяются миграции.
 Каждый тест — в своей транзакции, которая откатывается. Без TEST_DATABASE_URL тесты пропускаются; при REQUIRE_DB=1

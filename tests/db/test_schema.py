@@ -134,15 +134,15 @@ async def test_external_key_length_limited(conn, source_id):
         await insert_raw(conn, source_id, "я" * 1001)
 
 
-@pytest.mark.parametrize("dsn", ["postgresql://u:p@postgres:5432/channelworks",
-                                 "postgresql://u:p@postgres:5432/channelworks_test_old", "postgresql://u:p@h/"])
+@pytest.mark.parametrize("dsn", ["postgresql://u:p@postgres:5432/ai_news_engine",
+                                 "postgresql://u:p@postgres:5432/ai_news_engine_test_old", "postgresql://u:p@h/"])
 def test_guard_refuses_non_test_database(dsn):
     with pytest.raises(RuntimeError):
         test_db_name(dsn)
 
 
 def test_guard_accepts_test_database():
-    assert test_db_name("postgresql://u:p@postgres:5432/channelworks_test") == "channelworks_test"
+    assert test_db_name("postgresql://u:p@postgres:5432/ai_news_engine_test") == "ai_news_engine_test"
 
 
 async def insert_channel(conn, topic_id, lang, external_id, active=True):

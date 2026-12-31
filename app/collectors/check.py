@@ -28,7 +28,7 @@ async def main(topic: str | None) -> int:
         print("нет тем для проверки")
         return 1
     async with httpx.AsyncClient(timeout=30) as client:
-        fetcher = Fetcher(client, intervals, user_agent=os.environ.get("HTTP_USER_AGENT") or "ChannelWorks/1.0")
+        fetcher = Fetcher(client, intervals, user_agent=os.environ.get("HTTP_USER_AGENT") or "AINewsEngine/1.0")
         for p in selected:
             for s in (s for s in p.sources if s.active):
                 source = {"id": None, "url": s.url, "name": s.name, "etag": None, "last_modified": None,

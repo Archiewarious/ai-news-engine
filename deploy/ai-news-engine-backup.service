@@ -1,0 +1,18 @@
+# Разовый запуск бэкапа (deploy/backup.sh). Запускает таймер ai-news-engine-backup.timer.
+# Установка — из каталога репозитория, <USER> и <REPO> подставляются сами:
+#   sed "s#<USER>#$USER#g; s#<REPO>#$PWD#g" deploy/ai-news-engine-backup.service | sudo tee /etc/systemd/system/ai-news-engine-backup.service
+#   sudo cp deploy/ai-news-engine-backup.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ai-news-engine-backup.timer
+# Пользователь должен быть в группе docker. Лог: journalctl -u ai-news-engine-backup
+[Unit]
+Description=AI News Engine: pg_dump backup to backups/ and Object Storage
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=<USER>
+ExecStart=<REPO>/deploy/backup.sh
+# Потолок на зависший pg_dump или загрузку; файлы, созданные бэкапом, — только для владельца.
+TimeoutStartSec=1h
+UMask=0077

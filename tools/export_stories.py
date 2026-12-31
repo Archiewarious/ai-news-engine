@@ -113,7 +113,7 @@ async def main(out: Path, ids: list[int]) -> None:
     by_slug = {p.slug: p for p in passports}
     pool = await create_pool(os.environ["DATABASE_URL"])
     async with httpx.AsyncClient(timeout=60) as client, pool.acquire() as conn:
-        fetcher = Fetcher(client, {}, user_agent=os.environ.get("HTTP_USER_AGENT", "").strip() or "ChannelWorks/1.0")
+        fetcher = Fetcher(client, {}, user_agent=os.environ.get("HTTP_USER_AGENT", "").strip() or "AINewsEngine/1.0")
         for sid in ids:
             slug = await conn.fetchval("SELECT t.slug FROM stories s JOIN topics t ON t.id = s.topic_id"
                                        " WHERE s.id = $1", sid)

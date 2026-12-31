@@ -1,8 +1,8 @@
-# ChannelWorks
+# AI News Engine
 
 [English version](README.md)
 
-ChannelWorks ведёт тематические Telegram-каналы: собирает новости с сайтов и лент, с помощью Claude выбирает и пишет
+AI News Engine ведёт тематические Telegram-каналы: собирает новости с сайтов и лент, с помощью Claude выбирает и пишет
 истории, сверяет каждый факт со страницей источника и публикует по расписанию. У темы может быть до четырёх языковых
 версий (украинская, русская, испанская, английская); каждая пишется для своих читателей, а не переводится.
 
@@ -41,8 +41,8 @@ Python 3.12 · PostgreSQL 17 · aiogram 3 · Claude API · Docker Compose
 [@BotFather](https://t.me/BotFather).
 
 ```bash
-git clone https://github.com/Archiewarious/channelworks-open.git
-cd channelworks-open
+git clone https://github.com/Archiewarious/ai-news-engine.git
+cd ai-news-engine
 cp .env.example .env && chmod 600 .env    # пароль базы, токен бота, ключ Claude API
 mkdir -p data/postgres data/images backups logs
 sudo chown 10001:"$(id -gn)" logs data/images && sudo chmod 2775 logs data/images
@@ -103,7 +103,7 @@ docker compose logs -f worker bot
 
 ```bash
 pip install --require-hashes -r requirements-dev.txt
-TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/channelworks_test python -m pytest
+TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ai_news_engine_test python -m pytest
 ```
 
 Сеть и ключ API не нужны. Тесты с базой работают только на базе с именем `*_test`: её схема `public` в начале удаляется.

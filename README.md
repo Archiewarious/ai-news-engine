@@ -1,10 +1,10 @@
-# ChannelWorks
+# AI News Engine
 
-[![tests](https://github.com/Archiewarious/channelworks-open/actions/workflows/tests.yml/badge.svg)](https://github.com/Archiewarious/channelworks-open/actions/workflows/tests.yml)
+[![tests](https://github.com/Archiewarious/ai-news-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Archiewarious/ai-news-engine/actions/workflows/tests.yml)
 
 [Русская версия](README.ru.md)
 
-ChannelWorks runs topic-based Telegram channels. It collects news from sites and feeds, lets Claude pick and write
+AI News Engine runs topic-based Telegram channels. It collects news from sites and feeds, lets Claude pick and write
 the stories, checks every fact against the source page, and publishes on schedule. One topic can have up to four
 language versions (Ukrainian, Russian, Spanish, English), each written for its own readers instead of translated.
 
@@ -52,8 +52,8 @@ You need a Linux server or PC with Docker, a [Claude API key](https://platform.c
 [@BotFather](https://t.me/BotFather).
 
 ```bash
-git clone https://github.com/Archiewarious/channelworks-open.git
-cd channelworks-open
+git clone https://github.com/Archiewarious/ai-news-engine.git
+cd ai-news-engine
 cp .env.example .env && chmod 600 .env    # database password, bot token, Claude API key
 mkdir -p data/postgres data/images backups logs
 sudo chown 10001:"$(id -gn)" logs data/images && sudo chmod 2775 logs data/images
@@ -115,7 +115,7 @@ discussion groups from `brand/<name>/channels.yaml` through your own Telegram ac
 
 ```bash
 pip install --require-hashes -r requirements-dev.txt
-TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/channelworks_test python -m pytest
+TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ai_news_engine_test python -m pytest
 ```
 
 Tests need no network and no API key. Those that use the database run only against a database named `*_test`, because its

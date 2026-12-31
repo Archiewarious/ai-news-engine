@@ -385,7 +385,7 @@ async def main() -> None:
     alerts.digest_mode = True   # неаварийные алерты — в очередь, их отдаёт бот
     pool = await create_pool(os.environ["DATABASE_URL"])
     topics_dir = Path(os.environ.get("TOPICS_DIR", "").strip() or "topics")
-    user_agent = os.environ.get("HTTP_USER_AGENT", "").strip() or "ChannelWorks/1.0"
+    user_agent = os.environ.get("HTTP_USER_AGENT", "").strip() or "AINewsEngine/1.0"
     budget = Decimal(os.environ.get("BUDGET_USD", "").strip() or "40")
     # Ключ — ANTHROPIC_API_KEY из окружения. При паузе ИИ клиента нет вовсе: запрос в API не из чего отправить.
     llm = None if ai_paused() else anthropic.AsyncAnthropic()

@@ -88,7 +88,7 @@ class Fetcher:
     (`public_ip`), иначе BlockedAddress. Тело ответа — не длиннее body_max байт."""
 
     def __init__(self, client, intervals: dict[str, float], default_interval: float = 2.0,
-                 clock=time.monotonic, sleep=asyncio.sleep, user_agent: str = "ChannelWorks/1.0",
+                 clock=time.monotonic, sleep=asyncio.sleep, user_agent: str = "AINewsEngine/1.0",
                  max_retry_after: float = 3600.0, body_max: int = BODY_MAX, resolve=None):
         self.client = client
         self.body_max = body_max

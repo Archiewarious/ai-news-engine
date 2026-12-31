@@ -54,7 +54,7 @@ async def test_fetcher_sends_conditional_headers_and_returns_304():
     assert r.status == 304 and r.etag == '"v2"' and r.url == "https://example.com/feed"
     h = requests[0].headers
     assert h["If-None-Match"] == '"v1"' and h["If-Modified-Since"] == "Sat, 25 Oct 2026 10:00:00 GMT"
-    assert h["User-Agent"].startswith("ChannelWorks/1.0")
+    assert h["User-Agent"].startswith("AINewsEngine/1.0")
 
 
 async def next_sleep_after_429(headers, **kw):
