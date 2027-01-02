@@ -112,7 +112,5 @@ TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ai_news_engine_t
 
 ## Лицензия
 
-Бесплатно для любого некоммерческого использования: [PolyForm Noncommercial 1.0.0](LICENSE). Можно пользоваться, менять и делиться. Для коммерческого использования [напишите в Issues](../../issues). Версии, опубликованные до 2 января 2027 года, остаются под MIT.
-
-Шрифты в `brand/example/fonts` (Oswald, IBM Plex Mono) — под
+[MIT](LICENSE). Шрифты в `brand/example/fonts` (Oswald, IBM Plex Mono) — под
 [SIL Open Font License](brand/example/fonts/OFL.txt).
