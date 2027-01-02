@@ -144,5 +144,7 @@ tools/       channel setup, before/after comparison of prompts with a blind judg
 
 ## License
 
-[MIT](LICENSE). Fonts in `brand/example/fonts` (Oswald, IBM Plex Mono) are under the
+Free for any noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE): use it, change it, share it. For commercial use, [open an issue](../../issues) to agree on terms. Versions published before 2 January 2027 remain under the MIT License.
+
+Fonts in `brand/example/fonts` (Oswald, IBM Plex Mono) are under the
 [SIL Open Font License](brand/example/fonts/OFL.txt).
