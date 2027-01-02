@@ -136,6 +136,12 @@ deploy/      update, backup, restore check, watchdog
 tools/       channel setup, before/after comparison of prompts with a blind judge
 ```
 
+## More
+
+- [The newsroom that runs on this engine](https://arcwlab.com/work/ai-bunker/)
+- [Why a Telegram bot posts twice](https://arcwlab.com/notes/telegram-bot-duplicate-posts/)
+- [Telegram Bot API errors and what to do about each](https://arcwlab.com/notes/telegram-bot-api-errors/)
+
 ## License
 
 [MIT](LICENSE). Fonts in `brand/example/fonts` (Oswald, IBM Plex Mono) are under the
